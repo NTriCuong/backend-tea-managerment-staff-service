@@ -27,27 +27,35 @@ const findStaffByStaffCode = async (req, res) => {
   }
 }
 const createStaff = async (req, res) => {
-    try {
-    const data = req.body || {};
+  try {
+    const b = req.body || {};
 
-    // validate tối thiểu (bạn có thể nới lỏng nếu muốn)
-    if (!data.Full_name || !data.Gender || !data.Email) {
-      return res.status(400).json({
-        message: "Thiếu dữ liệu để tạo mới 1 nhân viên",
-      });
+    if (!b.Full_name || !b.Gender || !b.Email) {
+      return res.status(400).json({ message: "Thiếu dữ liệu để tạo mới 1 nhân viên" });
     }
 
-    const result = await postStaff(data);
+    const payload = {
+      fullName: b.Full_name,
+      gender: b.Gender,
+      birthDay: b.Birth_day,
+      numberPhone: b.Number_phone,       
+      email: b.Email,
+      branchId: b.Branch_id,
+      roleId: b.Role_id ?? null,   
+    };
+
+    const result = await postStaff(payload);
 
     return res.status(201).json({
       message: "Thêm nhân viên thành công",
       affectedRows: result.affectedRows,
+      insertId: result.insertId,
     });
   } catch (error) {
-    console.error("Error in createStaff:", error);
     return res.status(500).json({ message: "Server error: " + error.message });
   }
-}
+};
+
 const updateStaff = async (req, res) => {
     try {
     const { staffCode } = req.params;

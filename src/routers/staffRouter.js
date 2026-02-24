@@ -5,7 +5,7 @@ import {verifyAccessToken, requireAdminOrManager} from '../controllers/verifyAcc
 const toppingRouter = express.Router() // Tạo một Router cho topping
 toppingRouter.get('/',verifyAccessToken, requireAdminOrManager, getAllStaff);
 toppingRouter.get('/:staffCode',verifyAccessToken, requireAdminOrManager, findStaffByStaffCode);
-toppingRouter.post('/', verifyAccessToken, requireAdminOrManager, createStaff); // tạo mới topping
+toppingRouter.post('/', verifyAccessToken, requireAdminOrManager, createStaff); // tạo mới staff
 toppingRouter.put('/:staffCode', verifyAccessToken, requireAdminOrManager, updateStaff);
 toppingRouter.delete('/:staffCode', verifyAccessToken, requireAdminOrManager, deleteStaffByStaffCode);
 

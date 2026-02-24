@@ -50,7 +50,7 @@ const getStaffById = async (staffCode) => {
   return rows;
 };
 
-// CREATE Staff (Staff_id auto by trigger)
+// CREATE Staff 
 const postStaff = async (staffData) => {
     const {
     fullName,
